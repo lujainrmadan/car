@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>BMW - متعة القيادة</title>
+    
+    <style>
+        /* إعادة تعيين الأنماط الافتراضية للمتصفح */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            line-height: 1.6;
+            text-align: right;
+            font-size: 16px; 
+            transition: background-color 0.3s, color 0.3s; 
+        }
+
+        /* الترويسة (Header) */
+        header {
+            background-color: #000;
+            color: #fff;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 5px solid #00a0dc;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #00a0dc;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 40px;
+            margin-left: 10px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-right: 20px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #00a0dc;
+        }
+
+        /* الأقسام العامة */
+        section {
+            padding: 60px 5%;
+            text-align: center;
+        }
+
+        h1, h2 {
+            color: #1a1a1a;
+            margin-bottom: 20px;
+        }
+
+        /* قسم البطل (Hero Section) */
+        .hero-section {
+            /* ملاحظة: استبدل برابط/اسم صورة خلفية لـ BMW */
+            background: url('bmw-hero-background.jpg') no-repeat center center/cover; 
+            color: #fff;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        }
+
+        .hero-section p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #00a0dc;
+            color: #fff;
+            padding: 10px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .cta-button:hover {
+            background-color: #0077b3;
+        }
+
+        /* قسم الموديلات (Models Section) */
+        .models-section {
+            background-color: #fff;
+        }
+
+        .model-cards {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .card {
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-top: 5px solid #00a0dc;
+            padding: 20px;
+            width: 30%; /* العرض على الشاشات الكبيرة */
+            margin-bottom: 20px;
+            border-radius: 8px;
+            text-align: right;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .card img {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: #00a0dc;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        /* قسم التقنية (Technology Section) */
+        .tech-section {
+            background-color: #e6e6e6;
+            text-align: right;
+        }
+
+        .tech-points {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .tech-points ul {
+            list-style: disc;
+            list-style-position: inside;
+            text-align: right;
+        }
+
+        .tech-points ul li {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        /* التذييل (Footer) */
+        footer {
+            background-color: #000;
+            color: #ccc;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9rem;
+        }
+
+        .social-links a {
+            color: #00a0dc;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        /* ********** إضافات إمكانية الوصول CSS ********** (تم الإبقاء عليها كما هي) */
+        
+        .a11y-toolbar {
+            background-color: #333;
+            color: #fff;
+            padding: 10px 5%;
+            text-align: center;
+            border-bottom: 2px solid #00a0dc;
+        }
+        .a11y-toolbar button {
+            background-color: #00a0dc;
+            color: #fff;
+            border: none;
+            padding: 8px 15px;
+            margin: 0 5px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        .a11y-toolbar button:hover {
+            background-color: #0077b3;
+        }
+
+        .high-contrast {
+            background-color: #000 !important;
+            color: #fff !important;
+        }
+        .high-contrast header, .high-contrast footer {
+            background-color: #111 !important;
+            border-bottom-color: #FFE4EF !important; 
+        }
+        .high-contrast h1, .high-contrast h2 {
+            color: #FFE4EF !important; 
+        }
+        .high-contrast a, .high-contrast .logo {
+            color: #FFE4EF !important;
+        }
+        .high-contrast section:nth-child(even) {
+            background-color: #222 !important;
+        }
+        .high-contrast .card {
+            background-color: #333 !important;
+            border-color: #FFE4EF !important;
+            box-shadow: none;
+        }
+        .high-contrast .cta-button {
+            background-color: #FFE4EF !important;
+            color: #000 !important;
+        }
+
+        /* =========================================================
+           🌟 قواعد التصميم المتجاوب (RESPONSIVE CSS) للهواتف
+           =========================================================
+           تطبق هذه القواعد عندما يكون عرض الشاشة 768 بكسل أو أقل 
+           (وهو حجم شائع للهواتف والأجهزة اللوحية الصغيرة).
+        */
+        @media only screen and (max-width: 768px) {
+            
+            /* تعديل الترويسة (Header) */
+            header {
+                flex-direction: column; /* جعل الشعار والتنقل يظهران فوق بعضهما */
+                padding: 1rem 2%; /* تقليل الحشو */
+            }
+
+            .logo {
+                margin-bottom: 10px;
+                font-size: 1.5rem; /* تصغير حجم الشعار */
+            }
+
+            /* قائمة التنقل (Navigation) */
+            nav ul {
+                flex-direction: column; /* جعل الروابط عمودية */
+                width: 100%;
+                padding: 0;
+            }
+
+            nav ul li {
+                margin: 5px 0; /* مسافة بين الروابط */
+                text-align: center;
+                border-bottom: 1px solid #222; /* خط فاصل بين الروابط */
+            }
+
+            nav ul li a {
+                display: block; /* لملء المساحة وسهولة اللمس */
+                padding: 10px 0;
+            }
+            
+            /* قسم البطل (Hero Section) */
+            .hero-section {
+                height: 40vh; /* تقليل الارتفاع على الشاشات الصغيرة */
+                padding: 30px 5%;
+            }
+            
+            .hero-section h1 {
+                font-size: 2em; /* تصغير حجم العنوان الرئيسي */
+            }
+
+            /* بطاقات الموديلات (Model Cards) */
+            .model-cards {
+                flex-direction: column; /* جعل البطاقات تظهر فوق بعضها */
+                align-items: center;
+            }
+
+            .card {
+                width: 90%; /* جعل كل بطاقة تستهلك معظم عرض شاشة الهاتف */
+                max-width: 400px;
+            }
+            
+            /* أقسام الصفحة الأخرى */
+            section {
+                padding: 30px 2%; /* تقليل الحشو في الأقسام */
+            }
+            
+            /* نموذج الاتصال (Contact Form) */
+            #contact input, #contact textarea {
+                width: 95% !important; /* زيادة عرض حقول النموذج */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="a11y-toolbar" role="toolbar" aria-label="أدوات مساعدة إمكانية الوصول">
+        <button id="increase-font" aria-label="تكبير حجم الخط">تكبير الخط (A+)</button>
+        <button id="decrease-font" aria-label="تصغير حجم الخط">تصغير الخط (A-)</button>
+        <button id="high-contrast" aria-pressed="false" aria-label="تفعيل وضع التباين العالي">تباين عالي</button>
+        <button id="reset-a11y" aria-label="إعادة ضبط إعدادات إمكانية الوصول">إعادة ضبط</button>
+    </div>
+    <header role="banner">
+        <div class="logo">
+            <img src="potho/logo.png" alt="شعار بي ام دبليو الدائري الأبيض والأزرق" aria-label="شعار BMW">
+            BMW
+        </div>
+        <nav role="navigation" aria-label="التنقل الرئيسي للصفحة">
+            <ul>
+                <li><a href="#hero" aria-current="page">الرئيسية</a></li>
+                <li><a href="#models">الموديلات</a></li>
+                <li><a href="#technology">التقنية</a></li>
+                <li><a href="#contact">اتصل بنا</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="hero-section" role="region" aria-labelledby="hero-title">
+            <h1 id="hero-title">BMW: متعة القيادة الحقيقية</h1>
+            <p>اكتشف مزيجًا لا مثيل له من الفخامة، الأداء، والابتكار الذي يعيد تعريف تجربة القيادة.</p>
+            <a href="#models" class="cta-button" role="button" aria-label="انتقل لاستكشاف موديلات BMW">استكشف الموديلات</a>
+        </section>
+
+        <section id="models" class="models-section" role="region" aria-labelledby="models-title">
+            <h2 id="models-title">الموديلات المميزة</h2>
+            <div class="model-cards">
+                
+                <article class="card">
+                    <img src="potho/microsoftteams_image_4_.avif" alt="صورة سيارة BMW الفئة السابعة الفاخرة" loading="lazy">
+                    <h3>الفئة السابعة (7 Series)</h3>
+                    <p><strong>معلومات:</strong> هي قمة الفخامة والابتكار. تتميز بمقاعد خلفية تنفيذية، وشاشة سينمائية (Theater Screen)، ومستويات قيادة ذاتية متقدمة. الخيار الأمثل للرؤساء ورجال الأعمال.</p>
+                    <p><strong>المحرك:</strong> تتنوع بين محركات الستة والثمانية أسطوانات، بالإضافة إلى خيارات هجينة قابلة للشحن (Plug-in Hybrid).</p>
+                </article>
+
+                <article class="card">
+                    <img src="potho/images xi.jpeg" alt="صورة سيارة BMW iX الرياضية الكهربائية متعددة الاستخدامات" loading="lazy">
+                    <h3>iX (كهربائية)</h3>
+                    <p><strong>معلومات:</strong> الرؤية المستقبلية لسيارات الدفع الرباعي الكهربائية من BMW. تصميم ثوري، مواد مستدامة داخل المقصورة، ونظام دفع رباعي كهربائي ذكي.</p>
+                    <p><strong>المدى:</strong> يصل مداها إلى أكثر من 600 كيلومتر (حسب المواصفات العالمية)، وتتمتع بتسارع مذهل بفضل القوة الكهربائية الفورية.</p>
+                </article>
+
+                <article class="card">
+                    <img src="potho/bmw m3.jpg" alt="صورة سيارة BMW M3 الرياضية بأداء عالي باللون الأخضر" loading="lazy">
+                    <h3>M3 (الأداء العالي)</h3>
+                    <p><strong>معلومات:</strong> هي أيقونة الأداء الرياضي من BMW. مصممة لحلبة السباق وقادرة على القيادة اليومية. تتميز بهيكل خفيف الوزن ومقاعد رياضية مصممة لاحتضان الجسم.</p>
+                    <p><strong>المحرك:</strong> محرك سداسي الأسطوانات بخط مستقيم (Inline-Six) مزود بشاحن توربيني مزدوج، ينتج قوة تصل إلى 503 حصانًا في فئة Competition.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="technology" class="tech-section" role="region" aria-labelledby="tech-title">
+            <h2 id="tech-title">التقنية والابتكار</h2>
+            <img src="potho/logo.png" alt="صورة سيارة BMW M3 الرياضية بأداء عالي باللون الأخضر" loading="lazy">
+            
+            <div class="tech-points">
+                <ul>
+                    <li>**نظام التشغيل BMW iDrive 8/9:** واجهة مستخدم رسومية حديثة توفر التحكم باللمس والتحكم بالصوت والحركة (Gesture Control).</li>
+                    <li>**تقنية القيادة المساعدة:** نظام القيادة شبه الذاتية على الطرق السريعة الذي يزيد من الأمان والراحة.</li>
+                    <li>**المحركات الهجينة والكهربائية (eDrive):** استراتيجية BMW للتحول نحو النقل المستدام مع الحفاظ على الأداء المميز.</li>
+                    <li>**خدمات الاتصال ConnectedDrive:** ربط السائق والسيارة بالعالم الخارجي عبر تطبيقات وحلول رقمية متكاملة.</li>
+                </ul>
+            </div>
+        </section>
+        
+        <section id="contact" role="form" aria-labelledby="contact-title">
+            <h2 id="contact-title">هل لديك استفسار؟</h2>
+            <p>يمكنك التواصل معنا لمعرفة المزيد عن الأسعار والعروض الحالية.</p>
+            <form action="#" method="POST" aria-label="نموذج الاتصال للاستفسارات">
+                <input type="text" id="name" name="name" placeholder="الاسم" required aria-required="true" style="padding: 10px; margin: 10px; width: 80%; max-width: 400px; border-radius: 5px; border: 1px solid #ccc;">
+                <input type="email" id="email" name="email" placeholder="البريد الإلكتروني" required aria-required="true" style="padding: 10px; margin: 10px; width: 80%; max-width: 400px; border-radius: 5px; border: 1px solid #ccc;">
+                <textarea id="message" name="message" placeholder="رسالتك" required aria-required="true" style="padding: 10px; margin: 10px; width: 80%; max-width: 400px; height: 100px; border-radius: 5px; border: 1px solid #ccc;"></textarea>
+                <button type="submit" class="cta-button" style="display: block; margin: 20px auto;">إرسال الاستفسار</button>
+            </form>
+        </section>
+    </main>
+
+    <footer role="contentinfo">
+        <p>&copy; 2025 موقع BMW غير رسمي. جميع الحقوق محفوظة.</p>
+        <div class="social-links">
+            <a href="#" aria-label="صفحتنا على فيسبوك">فيسبوك</a> |
+            <a href="#" aria-label="حسابنا على إنستغرام">إنستغرام</a> |
+            <a href="#" aria-label="قناتنا على يوتيوب">يوتيوب</a>
+        </div>
+    </footer>
+
+    <script>
+        const body = document.body;
+        const increaseFontButton = document.getElementById('increase-font');
+        const decreaseFontButton = document.getElementById('decrease-font');
+        const highContrastButton = document.getElementById('high-contrast');
+        const resetButton = document.getElementById('reset-a11y');
+
+        let currentFontSize = 16; // حجم الخط الافتراضي بالبكسل
+
+        // 1. وظيفة تغيير حجم الخط
+        function setFontSize(size) {
+            body.style.fontSize = size + 'px';
+            // حفظ التغيير في التخزين المحلي (Local Storage)
+            localStorage.setItem('a11y-font-size', size);
+        }
+
+        increaseFontButton.addEventListener('click', () => {
+            if (currentFontSize < 24) { // الحد الأقصى للتكبير
+                currentFontSize += 2;
+                setFontSize(currentFontSize);
+            }
+        });
+
+        decreaseFontButton.addEventListener('click', () => {
+            if (currentFontSize > 12) { // الحد الأدنى للتصغير
+                currentFontSize -= 2;
+                setFontSize(currentFontSize);
+            }
+        });
+
+        // 2. وظيفة التباين العالي
+        highContrastButton.addEventListener('click', () => {
+            const isActive = body.classList.toggle('high-contrast');
+            // تحديث حالة زر ARIA
+            highContrastButton.setAttribute('aria-pressed', isActive);
+            // حفظ الحالة في التخزين المحلي
+            localStorage.setItem('a11y-high-contrast', isActive ? 'true' : 'false');
+        });
+
+        // 3. وظيفة إعادة الضبط
+        resetButton.addEventListener('click', () => {
+            // إعادة ضبط حجم الخط
+            currentFontSize = 16;
+            setFontSize(currentFontSize);
+            
+            // إزالة وضع التباين العالي
+            body.classList.remove('high-contrast');
+            highContrastButton.setAttribute('aria-pressed', 'false');
+
+            // مسح التخزين المحلي
+            localStorage.removeItem('a11y-font-size');
+            localStorage.removeItem('a11y-high-contrast');
+        });
+
+        // 4. تحميل الإعدادات المحفوظة عند تحميل الصفحة
+        function loadAccessibilitySettings() {
+            // تحميل حجم الخط
+            const savedSize = localStorage.getItem('a11y-font-size');
+            if (savedSize) {
+                currentFontSize = parseInt(savedSize);
+                setFontSize(currentFontSize);
+            }
+
+            // تحميل وضع التباين العالي
+            const savedContrast = localStorage.getItem('a11y-high-contrast');
+            if (savedContrast === 'true') {
+                body.classList.add('high-contrast');
+                highContrastButton.setAttribute('aria-pressed', 'true');
+            }
+        }
+
+        window.onload = loadAccessibilitySettings;
+
+    </script>
+</body>
+</html>
